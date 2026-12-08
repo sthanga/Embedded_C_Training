@@ -995,6 +995,34 @@ int main()
     return 0;
 }
 ```
+``` c
+/******************************************************************************
+To find the size of data type without sizeof keyword, here can use that this way
+*******************************************************************************/
+
+#include <stdio.h>
+
+struct node{
+    int data1;
+    int data2;
+    int data3;
+};
+
+struct node ns;
+
+int main()
+{
+    int val;
+    printf("size int = %d\n",(char*)(&val+1)-(char*)(&val) );
+    printf("size of = %d\n", ((char*)((struct node*)0 +1)-(char*)(struct node*)0) );
+    printf("size obj of = %d\n",(char*)(&ns+1)-(char*)(&ns) );
+    return 0;
+}
+output:
+size int = 4
+size of = 12
+size obj of = 12
+```
 
 ### 26. Write a program to find sizeof structure without using size of operator?
 
