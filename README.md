@@ -2474,6 +2474,7 @@ void display (struct node* head)
 // Function to display the linked list
 
 
+
 void sortnode (struct node* head)
 {
     if (head==NULL)
@@ -2501,8 +2502,25 @@ void sortnode (struct node* head)
         current=current->next;
     } 
 }
-
-
+void deletebydata(struct node **head, int data) {
+    
+    if ((*head)->data == data) {
+        struct node *temp = *head;
+        *head= (*head)->next;
+        free(temp);
+    }
+    struct node *temp = *head;
+    while(temp->next !=NULL && temp->next->data!=data) {
+        temp=temp->next;        
+    }
+    if (temp->next == NULL) {
+        printf("Node with value %d not found.\n", data);
+        return;
+    }
+    struct node *delnode = temp->next;
+    temp->next = temp->next->next;
+    free(delnode);
+}
 void rmdup (struct node* head)
 {
     struct node *temp = head;
@@ -2545,6 +2563,9 @@ int main()
     printf("after remove dulpicate \n");
     rmdup(head);
     display(head);
+    printf("after remove data node \n");
+    deletebydata(&head, 80);
+    display(head);
     return 0;
 }
 
@@ -2560,4 +2581,6 @@ after sorting
 10 -10 -20 -30 -50 -80 -NULL
 after remove dulpicate 
 10 -20 -30 -50 -80 -NULL
+after remove data node 
+10 -20 -30 -50 -NULL
 ```
