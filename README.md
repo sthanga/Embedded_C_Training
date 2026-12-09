@@ -2550,8 +2550,8 @@ int main()
     
     createNode(&head, 30);  // why we are passing referense means the changes has to be replicate here, otherwise assign node will not connec & come here;
     createNode(&head, 10);	// Double pointers (**) are commonly used when you need to modify a pointer itself or manage dynamic memory structures.
-	createNode(&head, 10);	// When inserting/deleting at the head node, head itself changes, so double pointer is needed.
-	createNode(&head, 50);	// The function creates or updates a pointer and returns it through a double pointer.
+    createNode(&head, 10);	// When inserting/deleting at the head node, head itself changes, so double pointer is needed.
+    createNode(&head, 50);	// The function creates or updates a pointer and returns it through a double pointer.
     createNode(&head, 20);  // i.e when you want to access/modify the data single pointer.
     createNode(&head, 80);
     createNode(&head, 10);
