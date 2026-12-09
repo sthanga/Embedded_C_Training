@@ -2417,3 +2417,147 @@ int main() {
 }
 saskan technology iq
 ```
+## single linked list
+``` c
+#include <stdio.h>
+#include <stdint.h>
+#include <stdlib.h>
+
+struct node
+{
+    int data;
+    struct node *next;
+};
+int i=0;
+
+struct node* newNode (int data)
+{
+    struct node* newnode = (struct node*) malloc (sizeof(struct node));
+    newnode->data= data;
+    printf("node of %d: %d \n", ++i, newnode->data);
+    newnode->next= NULL;
+    return newnode;
+}
+// Why insertAtEnd() uses double pointer? We are changing: of the caller. ie Without double pointer: Only the local copy changes.
+// Function exits ⇒ change lost. Therefore: is required.
+// We changed the caller's head pointer. Therefore double pointer required.
+
+void createNode(struct node** head, int data) {
+    struct node* newnode =  newNode(data);
+    if (*head == NULL)
+    {
+        *head = newnode;
+        return;
+    }
+    struct node* temp = *head;
+    while(temp->next != NULL) {
+        temp = temp->next;
+    }
+    temp->next = newnode;
+}
+
+void display (struct node* head)
+{
+    if (head == NULL) {
+        printf("node is empty");
+        return;
+    }
+    
+    struct node* temp = head;
+    while (temp != NULL) {
+        printf("%d -", temp->data);
+        temp = temp->next;
+    }
+    printf("NULL\n");
+}
+
+// Function to display the linked list
+
+
+void sortnode (struct node* head)
+{
+    if (head==NULL)
+    {
+        printf("Node is empty");
+        return;
+    }
+    //struct node* temp= *head;
+    struct node* current= head;
+    struct node* index= NULL;
+    int temp;
+    while(current !=NULL)
+    {
+        index= current->next;   
+        while(index != NULL)
+        {
+            if (current->data > index->data)
+            {
+                temp= current->data;
+                current->data=index->data;
+                index->data =temp;
+            }
+            index=index->next;
+        }
+        current=current->next;
+    } 
+}
+
+
+void rmdup (struct node* head)
+{
+    struct node *temp = head;
+    while(temp != NULL && temp->next !=NULL){
+        struct node *runner = temp;
+        while(runner->next!= NULL)
+            {
+                if (runner->next->data == temp->data)
+                {
+                    struct node *rmnode = runner->next;
+                    runner->next= runner->next->next;
+                    free(rmnode);
+                }
+                else
+                    runner= runner->next;
+            }
+        temp=temp->next;
+    }  
+}
+
+✅ Use single pointer (Node *) when you only need to read or modify node contents.
+✅ Use double pointer (Node **) when you need to modify the head pointer itself.
+
+int main()
+{
+    struct node* head=NULL;
+    
+    createNode(&head, 30);  // why we are passing referense means the changes has to be replicate here, otherwise assign node will not connec & come here;
+    createNode(&head, 10);	// Double pointers (**) are commonly used when you need to modify a pointer itself or manage dynamic memory structures.
+	createNode(&head, 10);	// When inserting/deleting at the head node, head itself changes, so double pointer is needed.
+	createNode(&head, 50);	// The function creates or updates a pointer and returns it through a double pointer.
+    createNode(&head, 20);  // i.e when you want to access/modify the data single pointer.
+    createNode(&head, 80);
+    createNode(&head, 10);
+    
+    display(head); 			// here we are sending the pointer to do the function, if any modification on dispaly respect to ;
+    printf("after sorting\n");
+    sortnode(head);
+    display(head);
+    printf("after remove dulpicate \n");
+    rmdup(head);
+    display(head);
+    return 0;
+}
+
+output is:
+node of 1: 30 
+node of 2: 10 
+node of 3: 50 
+node of 4: 20 
+node of 5: 80 
+node of 6: 10 
+30 -10 -50 -20 -80 -10 -NULL
+after sorting
+10 -10 -20 -30 -50 -80 -NULL
+after remove dulpicate 
+10 -20 -30 -50 -80 -NULL
+```
