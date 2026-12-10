@@ -1451,6 +1451,65 @@ void reverseof(char *str)
     }
 }
 ```
+## Check Palindrome
+```c
+int num = 121;
+int temp = num;
+int rev = 0;
+
+while(temp)
+{
+    rev = rev * 10 + temp % 10;
+    temp /= 10;
+}
+
+if(rev == num)
+    printf("Palindrome");
+else
+    printf("Not Palindrome");
+```
+## Find Duplicate Elements in Array
+```c
+int a[] = {1,2,3,2,4,3};
+int n = sizeof(a)/sizeof(a[0]);
+
+for(int i = 0; i < n; i++)
+{
+    for(int j = i + 1; j < n; j++)
+    {
+        if(a[i] == a[j])
+            printf("%d ", a[i]);
+    }
+}
+
+for(int i=0;i<n;i++)
+{
+    for(int j=i+1;j<n;)
+    {
+        if(a[i]==a[j])
+        {
+            for(int k=j;k<n-1;k++)
+                a[k]=a[k+1];
+            n--;
+        }
+        else
+            j++;
+    }
+}
+
+```
+## Find Missing Number @ Array contains 1 to N with one missing.
+```c
+int a[] = {1,2,3,5};
+int n = 5;
+
+int sum = n*(n+1)/2;
+
+for(int i = 0; i < 4; i++)
+    sum -= a[i];
+
+printf("Missing=%d", sum);
+```
 ```c
 // C program for implementation of selection sort
 #include <stdio.h>
