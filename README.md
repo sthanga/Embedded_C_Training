@@ -2584,3 +2584,233 @@ after remove dulpicate
 after remove data node 
 10 -20 -30 -50 -NULL
 ```
+## Double Linked List
+```c
+struct node
+{
+    int data;
+    struct node *prev;
+    struct node *next;
+};
+
+#include <stdio.h>
+#include <stdlib.h>
+
+struct node
+{
+    int data;
+    struct node *prev;
+    struct node *next;
+};
+
+int i = 0;
+
+struct node* newNode(int data)
+{
+    struct node *newnode = (struct node *)malloc(sizeof(struct node));
+
+    newnode->data = data;
+    newnode->prev = NULL;
+    newnode->next = NULL;
+
+    printf("node of %d: %d\n", ++i, data);
+
+    return newnode;
+}
+
+void createNode(struct node **head, int data)
+{
+    struct node *newnode = newNode(data);
+
+    if (*head == NULL)
+    {
+        *head = newnode;
+        return;
+    }
+
+    struct node *temp = *head;
+
+    while (temp->next != NULL)
+    {
+        temp = temp->next;
+    }
+
+    temp->next = newnode;
+    newnode->prev = temp;
+}
+
+void displayForward(struct node *head)
+{
+    if (head == NULL)
+    {
+        printf("List is empty\n");
+        return;
+    }
+
+    while (head != NULL)
+    {
+        printf("%d <-> ", head->data);
+        head = head->next;
+    }
+
+    printf("NULL\n");
+}
+
+void displayBackward(struct node *head)
+{
+    if (head == NULL)
+    {
+        printf("List is empty\n");
+        return;
+    }
+
+    struct node *temp = head;
+
+    while (temp->next != NULL)
+        temp = temp->next;
+
+    while (temp != NULL)
+    {
+        printf("%d <-> ", temp->data);
+        temp = temp->prev;
+    }
+
+    printf("NULL\n");
+}
+
+void sortnode(struct node *head)
+{
+    struct node *current;
+    struct node *index;
+    int temp;
+
+    for (current = head; current != NULL; current = current->next)
+    {
+        for (index = current->next; index != NULL; index = index->next)
+        {
+            if (current->data > index->data)
+            {
+                temp = current->data;
+                current->data = index->data;
+                index->data = temp;
+            }
+        }
+    }
+}
+
+void rmdup(struct node *head)
+{
+    struct node *temp = head;
+
+    while (temp != NULL)
+    {
+        struct node *runner = temp->next;
+
+        while (runner != NULL)
+        {
+            struct node *nextNode = runner->next;
+
+            if (runner->data == temp->data)
+            {
+                if (runner->prev)
+                    runner->prev->next = runner->next;
+
+                if (runner->next)
+                    runner->next->prev = runner->prev;
+
+                free(runner);
+            }
+
+            runner = nextNode;
+        }
+
+        temp = temp->next;
+    }
+}
+
+void deletebydata(struct node **head, int data)
+{
+    if (*head == NULL)
+        return;
+
+    struct node *temp = *head;
+
+    while (temp != NULL && temp->data != data)
+        temp = temp->next;
+
+    if (temp == NULL)
+    {
+        printf("Node not found\n");
+        return;
+    }
+
+    if (temp == *head)
+        *head = temp->next;
+
+    if (temp->prev)
+        temp->prev->next = temp->next;
+
+    if (temp->next)
+        temp->next->prev = temp->prev;
+
+    free(temp);
+}
+
+int main()
+{
+    struct node *head = NULL;
+
+    createNode(&head, 30);
+    createNode(&head, 10);
+    createNode(&head, 10);
+    createNode(&head, 50);
+    createNode(&head, 20);
+    createNode(&head, 80);
+    createNode(&head, 10);
+
+    printf("\nForward Traversal:\n");
+    displayForward(head);
+
+    printf("\nBackward Traversal:\n");
+    displayBackward(head);
+
+    printf("\nAfter Sorting:\n");
+    sortnode(head);
+    displayForward(head);
+
+    printf("\nAfter Removing Duplicate:\n");
+    rmdup(head);
+    displayForward(head);
+
+    printf("\nAfter Deleting 80:\n");
+    deletebydata(&head, 80);
+    displayForward(head);
+
+    return 0;
+}
+
+Output:
+ode of 1: 30
+node of 2: 10
+node of 3: 10
+node of 4: 50
+node of 5: 20
+node of 6: 80
+node of 7: 10
+
+Forward Traversal:
+30 <-> 10 <-> 10 <-> 50 <-> 20 <-> 80 <-> 10 <-> NULL
+
+Backward Traversal:
+10 <-> 80 <-> 20 <-> 50 <-> 10 <-> 10 <-> 30 <-> NULL
+
+After Sorting:
+10 <-> 10 <-> 10 <-> 20 <-> 30 <-> 50 <-> 80 <-> NULL
+
+After Removing Duplicate:
+10 <-> 20 <-> 30 <-> 50 <-> 80 <-> NULL
+
+After Deleting 80:
+10 <-> 20 <-> 30 <-> 50 <-> NULL
+
+```
