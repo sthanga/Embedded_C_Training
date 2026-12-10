@@ -942,7 +942,7 @@ No, Because once we initialize the array variable, the pointer points base addre
 
 ### 21.  What is the output of program ?
 int a[5] = {1,2,3,4,5};
-int *ptr = (int*) (&a +1);
+int *ptr = (int*) (&a +1); //moves 20 after
 int *ptr = (int*) (a+1); 
 
 you see, for your program above, a and &a will have the same numerical value,and I believe that's where your whole confusion lies.You may wonder that if they are the same,the following should give the next address after a in both cases,going by pointer arithmetic:
@@ -951,7 +951,15 @@ you see, for your program above, a and &a will have the same numerical value,and
 
 But it's not so!!Base address of an array (a here) and Address of an array are not same! a and &a might be same numerically ,but they are not the same type. a is of type int* while &a is of type int (*)[5],ie , &a is a pointer to (address of ) and array of size 5.But a as you know is the address of the first element of the array.Numerically they are the same as you can see from the illustration using ^ below.
 But when you increment these two pointers/addresses, ie as (a+1) and (&a+1), the arithmetic is totally different.While in the first case it "jumps" to the address of the next element in the array, in the latter case it jumps by 5 elements as that's what the size of an array of 5 elements.
- 
+int *ptr = a + 1;        ✅ Preferred
+int *ptr = (int*)(a + 1);	 ✅ Works, but unnecessary cast
+
+int a[5];
+int *p1 = a;      // pointer to first element
+int (*p2)[5] = &a; // pointer to entire array
+Also
+p1 + 1   // moves 4 bytes (sizeof(int))
+p2 + 1   // moves 20 bytes (5*sizeof(int))
 
 ### 22. What is output of the program?
 
@@ -983,6 +991,37 @@ The two declarations are not the same.
 First one is the array of character i.e. string and second one is the string literals.
 char ptr[] = "string"; declares a char array of size 7 and initializes it with the characters s ,t,r,i,n,g and \0. You are allowed to modify the contents of this array.
 char *ptr = "string"; declares ptr as a char pointer and initializes it with address of string literal "string" which is read-only. Modifying a string literal is an undefined behavior. What you saw(seg fault) is one manifestation of the undefined behavior.
+
+#include<stdio.h>
+
+int main()
+{
+    char *x = "geeksquiz";
+    char *y = "geeksforgeeks";
+    x++;
+    y++;
+    y++;
+    y++;
+    y--;
+    printf("(%s, %s) \n", x, y);
+    x ="hello";
+    printf("(%s, %s) \n", x, y);
+    char valchar[] = "undhgknknbbhe";
+    x = valchar;
+    printf("(%s, %s) \n", x, y);
+    
+    int a[5] = {1,6,3,4,5};
+    int *ptr = (int*) (&a +1);
+    int *ptrr = (int*) (a+1); 
+    printf (" ptr-%d : ptrr- %d  \n", *ptr, *ptrr);
+    return 0;
+}
+output is:
+(eeksquiz, eksforgeeks) 
+(hello, eksforgeeks) 
+(undhgknknbbhe, eksforgeeks) 
+ ptr-30914 : ptrr- 6  
+
 
 ### 25. Write a program to find size of variable without using sizeof operator?
 
@@ -2614,7 +2653,6 @@ struct node* newNode(int data)
     newnode->next = NULL;
 
     printf("node of %d: %d\n", ++i, data);
-
     return newnode;
 }
 
@@ -2646,13 +2684,11 @@ void displayForward(struct node *head)
         printf("List is empty\n");
         return;
     }
-
     while (head != NULL)
     {
         printf("%d <-> ", head->data);
         head = head->next;
     }
-
     printf("NULL\n");
 }
 
@@ -2663,18 +2699,14 @@ void displayBackward(struct node *head)
         printf("List is empty\n");
         return;
     }
-
     struct node *temp = head;
-
     while (temp->next != NULL)
         temp = temp->next;
-
     while (temp != NULL)
     {
         printf("%d <-> ", temp->data);
         temp = temp->prev;
     }
-
     printf("NULL\n");
 }
 
@@ -2701,15 +2733,12 @@ void sortnode(struct node *head)
 void rmdup(struct node *head)
 {
     struct node *temp = head;
-
     while (temp != NULL)
     {
         struct node *runner = temp->next;
-
         while (runner != NULL)
         {
             struct node *nextNode = runner->next;
-
             if (runner->data == temp->data)
             {
                 if (runner->prev)
@@ -2717,13 +2746,10 @@ void rmdup(struct node *head)
 
                 if (runner->next)
                     runner->next->prev = runner->prev;
-
                 free(runner);
             }
-
             runner = nextNode;
         }
-
         temp = temp->next;
     }
 }
@@ -2732,27 +2758,20 @@ void deletebydata(struct node **head, int data)
 {
     if (*head == NULL)
         return;
-
     struct node *temp = *head;
-
     while (temp != NULL && temp->data != data)
         temp = temp->next;
-
     if (temp == NULL)
     {
         printf("Node not found\n");
         return;
     }
-
     if (temp == *head)
         *head = temp->next;
-
     if (temp->prev)
         temp->prev->next = temp->next;
-
     if (temp->next)
         temp->next->prev = temp->prev;
-
     free(temp);
 }
 
