@@ -1460,7 +1460,7 @@ void reverseof(char *str)
     }
 }
 ```
-## Check Palindrome
+## Check Number Palindrome
 ```c
 int num = 121;
 int temp = num;
@@ -1477,6 +1477,7 @@ if(rev == num)
 else
     printf("Not Palindrome");
 ```
+
 ## Find Duplicate Elements in Array
 ```c
 int a[] = {1,2,3,2,4,3};
@@ -1506,6 +1507,78 @@ for(int i=0;i<n;i++)
     }
 }
 
+```
+### Find duplicate number with list
+```c
+#include<stdio.h>
+
+void find_dup_inarr(int arr[], int siz) {
+    int maxCount = 0;
+    int maxElement = -1;
+    for(int i=0; i<siz; i++)
+    {
+        int count = 1;
+        for(int j=i+1; j<siz ;j++)
+        {
+            if (arr[i]==arr[j])
+            {
+              count++;  
+            }
+        }
+        int visit = 0;
+        for (int k=0; k<i; k++)  // here to avoid duplicate proceesed number
+        {
+            if(arr[k]==arr[i]) {
+                visit =1;
+                break;
+            }
+        }
+        if (count > 1 && !visit) {
+            printf("%d appears %d times\n",arr[i], count );
+        }
+        if (count > maxCount && !visit) {
+            maxCount =count;
+            maxElement = arr[i];
+        }
+    }
+	printf("Max repeated element = %d (Count=%d)\n", maxElement, maxCount);
+}
+
+int main()
+{
+    int num []= {7, 6, 1, 3, 5, 4, 5, 6, 1, 5 };
+    int n = sizeof(num)/sizeof(num[1]);
+    find_dup_inarr(num,n);
+    return 0;
+}
+
+output:
+	6 appears 2 times
+	1 appears 2 times
+	5 appears 3 times
+	Max repeated element = 5 (Count=3)
+```
+## find the max number in the list
+```c
+#include <stdio.h>
+
+int main()
+{
+    int arr[] = {10, 25, 7, 90, 45, 12};
+    int n = sizeof(arr) / sizeof(arr[0]);
+
+    int max = arr[0];          // initialize one value from the array;
+    for(int i = 1; i < n; i++)
+    {
+        if(arr[i] > max)     checking against that number,
+        {
+            max = arr[i];
+        }
+    }
+    printf("Maximum element = %d\n", max);
+
+    return 0;
+}
 ```
 ## Find Missing Number @ Array contains 1 to N with one missing.
 ```c
