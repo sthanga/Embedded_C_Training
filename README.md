@@ -1354,6 +1354,7 @@ Bit 17: 1
 Bit 25: 0
 After swap: 20500ae
 ```
+### Change the digit number from the given number
 ```c
 #include <stdio.h>
 #include <math.h>
@@ -1367,7 +1368,7 @@ int updateNum(int gNum,int changeNum, int upNum )
     {
         if(gNum%10 == changeNum)
         {
-          tempNum = (tempNum + pow(10, count) )- (pow(10,count) *changeNum);  // ==> tempNum == 198700 +
+          tempNum = (tempNum + (upNum *pow(10, count)) )- (pow(10,count) *changeNum);  // ==> tempNum == 198700 +
           //printf ("%d\n", tempNum);
         }
         gNum = gNum/10;
@@ -1381,8 +1382,16 @@ int main()
     int num = 178707, cc =0;
     printf("Given No : %d\n", num);
     printf("Updated No : %d\n", updateNum(num, 7, 1));
+	printf("Updated No : %d\n", updateNum(num, 7, 5));
     return 0;
 }
+output:
+Given No : 178707
+Updated No : 118101
+
+Given No : 178707
+Updated No : 158505
+
 
 ```
 ### reverse the given string
