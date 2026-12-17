@@ -2974,3 +2974,53 @@ After Deleting 80:
 10 <-> 20 <-> 30 <-> 50 <-> NULL
 
 ```
+## for loop code
+``` text
+Task
+
+For each integer  in the interval [a,b] (given as input) :
+
+If (1≤n≤9), then print the English representation of it in lowercase. That is "one" for 1 , "two" for 2, and so on.
+Else if n>9 and it is an even number, then print "even".
+Else if n>9 and it is an odd number, then print "odd".
+
+Sample Input
+8
+9
+
+Sample Output
+eight
+nine
+even
+odd
+
+```
+```c
+#include <stdio.h>
+
+void callfunc(int a, int b)
+{
+  const char *arr[] = {"", "one", "two", "three", "four", "five", "six", "seven", "eight","nine"};
+// const used to should not change word afrerword.
+// char *arr[] means that the arry value can change aferword.
+// like arr[0] = "zero" like that
+// if pointer not used then initialization would be char arr[][10] = { "", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine" };
+    for (int i = a; i <= b; i++) {
+        if (i >= 1 && i <= 9) {
+            printf("%s\n", arr[i]);
+        }
+        else {
+            printf("%s\n", (i % 2 == 0) ? "even" : "odd");
+        }
+    }  
+}
+int main() 
+{
+    int a, b;
+    scanf("%d\n%d", &a, &b);
+  	// Complete the code.
+    callfunc(a, b);
+    return 0;
+}
+```
+
