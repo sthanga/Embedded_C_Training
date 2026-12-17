@@ -2995,6 +2995,7 @@ even
 odd
 
 ```
+### code
 ```c
 #include <stdio.h>
 
@@ -3006,6 +3007,7 @@ void callfunc(int a, int b)
 // like arr[0] = "zero" like that
 // if pointer not used then initialization would be char arr[][10] = { "", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine" };
     for (int i = a; i <= b; i++) {
+		// suppose it a=9 b =2 then forloop will be for (int i = ((a<b) ? a : b); i <= ((a>b) ? a : b); i++)
         if (i >= 1 && i <= 9) {
             printf("%s\n", arr[i]);
         }
