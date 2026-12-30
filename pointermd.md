@@ -35,4 +35,4 @@ int main() {
 //    thanga 
 //    agnaht 
 ```
-
+## 2. Implement your own memcpy()
